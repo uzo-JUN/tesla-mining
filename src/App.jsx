@@ -24,15 +24,15 @@ import {
 } from 'lucide-react';
 import './App.css';
 
-// Chart Milestones data for investment growth curve ($3,100 -> $242,100)
+// Chart Milestones data for investment growth curve ($4,100 -> $620,000)
 const MILESTONES = [
-  { month: 'Start', balance: 3100, profit: 0, desc: 'Initial Deposit (Co-funded Model Y retail batch)' },
-  { month: 'Month 2', balance: 18500, profit: 15400, desc: 'First batch of 12 Model Y deliveries in CA completed' },
-  { month: 'Month 4', balance: 54000, profit: 50900, desc: 'Capital rolled over into Model Y & 3 European lease batches' },
-  { month: 'Month 6', balance: 98000, profit: 94900, desc: 'Cybertruck delivery pool buyouts completed with premium margins' },
-  { month: 'Month 8', balance: 145000, profit: 141900, desc: 'Expanded fleet co-funding across North American retail network' },
-  { month: 'Month 10', balance: 198000, profit: 194900, desc: 'Automated ride-hailing fleet beta yield distributions integrated' },
-  { month: 'Month 12', balance: 242100, profit: 239000, desc: 'Cumulative profit realized through compounding vehicle sales' }
+  { month: 'Start', balance: 4100, profit: 0, desc: 'Initial Deposit (Co-funded Model Y retail batch)' },
+  { month: 'Month 2', balance: 18500, profit: 14400, desc: 'First batch of 12 Model Y deliveries in CA completed' },
+  { month: 'Month 4', balance: 54000, profit: 49900, desc: 'Capital rolled over into Model Y & 3 European lease batches' },
+  { month: 'Month 6', balance: 98000, profit: 93900, desc: 'Cybertruck delivery pool buyouts completed with premium margins' },
+  { month: 'Month 8', balance: 145000, profit: 140900, desc: 'Expanded fleet co-funding across North American retail network' },
+  { month: 'Month 10', balance: 198000, profit: 193900, desc: 'Automated ride-hailing fleet beta yield distributions integrated' },
+  { month: 'Month 12', balance: 620000, profit: 615900, desc: 'Cumulative profit realized through compounding vehicle sales' }
 ];
 
 const CAR_MODELS = [
@@ -50,24 +50,24 @@ const INITIAL_RECENT_PAYOUTS = [
 ];
 
 function App() {
-  // Main Investment Stats
-  const initialDeposit = 3100;
-  const targetProfit = 239000;
+  // Main Investment Stats - Updated to $4,100 initial deposit and $620,000 profit
+  const initialDeposit = 4100;
+  const targetProfit = 620000;
   
-  // States
-  const [liveProfit, setLiveProfit] = useState(239000.00);
+  // States - Updated profit to $620,000
+  const [liveProfit, setLiveProfit] = useState(615900.00);
   const [activeMilestone, setActiveMilestone] = useState(MILESTONES[MILESTONES.length - 1]);
   const [hoveredMilestone, setHoveredMilestone] = useState(null);
   
   // Fleet Calculator State
-  const [calcVal, setCalcVal] = useState(3.1);
+  const [calcVal, setCalcVal] = useState(4.1); // Updated to match $4,100
   const [selectedModel, setSelectedModel] = useState(CAR_MODELS[0]);
   
   // Transaction Modals
   const [depositModal, setDepositModal] = useState(false);
   const [withdrawModal, setWithdrawModal] = useState(false);
-  const [depositAmount, setDepositAmount] = useState('3100');
-  const [withdrawAmount, setWithdrawAmount] = useState('239000');
+  const [depositAmount, setDepositAmount] = useState('4100'); // Updated
+  const [withdrawAmount, setWithdrawAmount] = useState('620000');
   const [withdrawAddress, setWithdrawAddress] = useState('TM-0x71C941A5C16358F8D6963B2d8F49862');
   const [txSuccess, setTxSuccess] = useState('');
   const [txLoading, setTxLoading] = useState(false);
@@ -77,7 +77,7 @@ function App() {
   const [withdrawalStep, setWithdrawalStep] = useState('requirement');
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('');
   
-  // Maintenance fee states
+  // Maintenance fee states - Updated to $2,400
   const [showMaintenanceModal, setShowMaintenanceModal] = useState(false);
   const [maintenanceStep, setMaintenanceStep] = useState('requirement');
   const [maintenancePaymentMethod, setMaintenancePaymentMethod] = useState('');
@@ -88,7 +88,7 @@ function App() {
   // Live Payout Feed State
   const [payouts, setPayouts] = useState(INITIAL_RECENT_PAYOUTS);
   
-  // Real-time ticking profit simulation
+  // Real-time ticking profit simulation - Updated to fluctuate around $620,000
   useEffect(() => {
     const interval = setInterval(() => {
       const increment = parseFloat((Math.random() * 0.09 + 0.02).toFixed(2));
@@ -156,7 +156,7 @@ function App() {
     setTxSuccess('');
   };
 
-  // Maintenance fee handlers
+  // Maintenance fee handlers - Updated for $2,400
   const handleMaintenanceClick = () => {
     setShowMaintenanceModal(true);
     setMaintenanceStep('requirement');
@@ -183,10 +183,10 @@ function App() {
     setMaintenancePaymentMethod('');
   };
 
-  // SVG Coordinates calculations for Chart
+  // SVG Coordinates calculations for Chart - Updated max balance to $650,000
   const chartWidth = 600;
   const chartHeight = 200;
-  const maxBalance = 260000;
+  const maxBalance = 650000;
   const points = MILESTONES.map((m, i) => {
     const x = (i / (MILESTONES.length - 1)) * chartWidth;
     const y = chartHeight - (m.balance / maxBalance) * chartHeight + 20;
@@ -329,7 +329,7 @@ function App() {
         )}
       </header>
 
-      {/* Maintenance Fee Banner - Responsive */}
+      {/* Maintenance Fee Banner - Updated to $2,400 due Wednesday */}
       <div style={{ 
         background: 'rgba(255, 193, 7, 0.1)', 
         borderBottom: '2px solid #ffc107',
@@ -352,7 +352,7 @@ function App() {
             <div style={{ fontSize: 'clamp(0.7rem, 2vw, 0.9rem)' }}>
               <span style={{ fontWeight: 700, color: '#ffc107' }}>⚠️ Fee Due:</span>
               <span style={{ color: 'var(--text-muted)' }}>
-                Pay <strong style={{ color: '#ffc107' }}>$1,000</strong> before <strong style={{ color: '#ff4444' }}>Tuesday</strong>
+                Pay <strong style={{ color: '#ffc107' }}>$2,400</strong> before <strong style={{ color: '#ff4444' }}>Wednesday</strong>
               </span>
             </div>
           </div>
@@ -415,7 +415,7 @@ function App() {
             </p>
           </section>
 
-          {/* Core Case Study Highlight Box - Responsive */}
+          {/* Core Case Study Highlight Box - Updated to $4,100 and $620,000 */}
           <section className="glass-card" style={{ 
             borderLeft: '4px solid var(--accent-red)', 
             marginBottom: 'clamp(24px, 4vw, 40px)', 
@@ -435,16 +435,16 @@ function App() {
                 </span>
                 <h3 style={{ fontSize: 'clamp(1.2rem, 4vw, 1.8rem)', marginTop: 8, marginBottom: 12 }}>Proof of Compound Velocity</h3>
                 <p style={{ color: 'var(--text-muted)', fontSize: 'clamp(0.85rem, 2vw, 0.95rem)' }}>
-                  This dashboard showcases a live representation of a <strong>$3,100 initial inventory commitment</strong>. By leveraging compounding rollover (reinvesting payouts into next-in-line vehicle delivery slots), this position has realized total contract yields of up to <strong>$239,000 in profits</strong>.
+                  This dashboard showcases a live representation of a <strong>$4,100 initial inventory commitment</strong>. By leveraging compounding rollover (reinvesting payouts into next-in-line vehicle delivery slots), this position has realized total contract yields of up to <strong>$620,000 in profits</strong>.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 16, '@media (min-width: 480px)': { flexDirection: 'row', gap: 16 } }}>
                   <div style={{ background: 'var(--bg-tertiary)', padding: '10px 14px', borderRadius: 8, flex: 1 }}>
                     <div style={{ fontSize: 'clamp(0.6rem, 1.2vw, 0.7rem)', color: 'var(--text-muted)' }}>INITIAL DEPOSIT</div>
-                    <div style={{ fontSize: 'clamp(1rem, 2.5vw, 1.3rem)', fontWeight: 800 }}>$3,100.00</div>
+                    <div style={{ fontSize: 'clamp(1rem, 2.5vw, 1.3rem)', fontWeight: 800 }}>$4,100.00</div>
                   </div>
                   <div style={{ background: 'rgba(5, 211, 132, 0.05)', border: '1px solid rgba(5, 211, 132, 0.1)', padding: '10px 14px', borderRadius: 8, flex: 1 }}>
                     <div style={{ fontSize: 'clamp(0.6rem, 1.2vw, 0.7rem)', color: 'var(--accent-green)' }}>ACCUMULATED PROFIT</div>
-                    <div style={{ fontSize: 'clamp(1rem, 2.5vw, 1.3rem)', fontWeight: 800, color: 'var(--accent-green)' }}>Up to $239,000</div>
+                    <div style={{ fontSize: 'clamp(1rem, 2.5vw, 1.3rem)', fontWeight: 800, color: 'var(--accent-green)' }}>Up to $620,000</div>
                   </div>
                 </div>
               </div>
@@ -489,7 +489,7 @@ function App() {
             {/* Left Column: Account Summary & Actions */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
               
-              {/* Account Balance Card - Responsive */}
+              {/* Account Balance Card - Updated with $4,100 and $620,000 */}
               <div className="glass-card" style={{ borderTop: '4px solid var(--accent-green)', padding: 'clamp(16px, 3vw, 24px)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
                   <span style={{ fontSize: 'clamp(0.7rem, 1.5vw, 0.85rem)', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase' }}>Active Portfolio Value</span>
@@ -507,16 +507,16 @@ function App() {
                   color: 'var(--text-main)',
                   wordBreak: 'break-all'
                 }}>
-                  ${(3100 + liveProfit).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                  ${(4100 + liveProfit).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}
                 </div>
                 <div style={{ fontSize: 'clamp(0.75rem, 1.5vw, 0.85rem)', color: 'var(--accent-green)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, marginBottom: 16, flexWrap: 'wrap' }}>
-                  <TrendingUp size={14} /> +${(liveProfit).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} (up to 7,700% Yield)
+                  <TrendingUp size={14} /> +${(liveProfit).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})} (up to 15,000% Yield)
                 </div>
 
                 <div style={{ borderTop: '1px solid var(--border-light)', paddingTop: 12, marginBottom: 16, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                   <div>
                     <span style={{ fontSize: 'clamp(0.6rem, 1.2vw, 0.7rem)', color: 'var(--text-muted)', display: 'block', marginBottom: 2 }}>INITIAL DEPOSIT</span>
-                    <span style={{ fontSize: 'clamp(0.9rem, 2vw, 1.1rem)', fontWeight: 700 }}>$3,100.00</span>
+                    <span style={{ fontSize: 'clamp(0.9rem, 2vw, 1.1rem)', fontWeight: 700 }}>$4,100.00</span>
                   </div>
                   <div>
                     <span style={{ fontSize: 'clamp(0.6rem, 1.2vw, 0.7rem)', color: 'var(--text-muted)', display: 'block', marginBottom: 2 }}>TOTAL PROFIT</span>
@@ -549,7 +549,7 @@ function App() {
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-light)', paddingBottom: 6, flexWrap: 'wrap', gap: 4 }}>
                     <span style={{ color: 'var(--text-muted)' }}>Vehicles Active</span>
-                    <span style={{ fontWeight: 600, textAlign: 'right' }}>3.1 Shares (Model Y)</span>
+                    <span style={{ fontWeight: 600, textAlign: 'right' }}>4.1 Shares (Model Y)</span>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-light)', paddingBottom: 6, flexWrap: 'wrap', gap: 4 }}>
                     <span style={{ color: 'var(--text-muted)' }}>Pool Turnaround</span>
@@ -570,13 +570,13 @@ function App() {
 
             </div>
 
-            {/* Right Column: Chart & Compounding Growth - Responsive */}
+            {/* Right Column: Chart & Compounding Growth - Updated with new milestone data */}
             <div className="glass-card" style={{ padding: 'clamp(16px, 3vw, 24px)' }}>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
                   <div>
                     <h3 style={{ fontSize: 'clamp(1rem, 2.5vw, 1.2rem)' }}>Compounding Growth</h3>
-                    <span style={{ fontSize: 'clamp(0.6rem, 1.2vw, 0.75rem)', color: 'var(--text-muted)' }}>$3,100 → $242,100</span>
+                    <span style={{ fontSize: 'clamp(0.6rem, 1.2vw, 0.75rem)', color: 'var(--text-muted)' }}>$4,100 → $620,000</span>
                   </div>
                   <span className="badge badge-cyan" style={{ fontSize: 'clamp(0.6rem, 1.2vw, 0.7rem)' }}>
                     12-Month
@@ -681,7 +681,7 @@ function App() {
               </div>
 
               <div style={{ marginTop: 16, fontSize: 'clamp(0.65rem, 1.2vw, 0.75rem)', color: 'var(--text-dark)', borderTop: '1px solid var(--border-light)', paddingTop: 12 }}>
-                💡 <em>Tap or hover over the chart nodes to trace how retail customer car purchases expanded this $3,100 portfolio to $242,100.</em>
+                💡 <em>Tap or hover over the chart nodes to trace how retail customer car purchases expanded this $4,100 portfolio to $620,000.</em>
               </div>
             </div>
 
@@ -926,7 +926,7 @@ function App() {
 
       {/* All Modals - Made Responsive with max-width and padding adjustments */}
       
-      {/* Deposit Modal */}
+      {/* Deposit Modal - Updated with $4,100 */}
       {depositModal && (
         <div className="modal-overlay">
           <div className="modal-content" style={{ 
@@ -1009,7 +1009,7 @@ function App() {
         </div>
       )}
 
-      {/* Withdrawal Requirement Modal */}
+      {/* Withdrawal Requirement Modal - Updated with $620,000 */}
       {showWithdrawalRequirement && (
         <div className="modal-overlay">
           <div className="modal-content" style={{ 
@@ -1127,7 +1127,7 @@ function App() {
         </div>
       )}
 
-      {/* Maintenance Fee Modal */}
+      {/* Maintenance Fee Modal - Updated to $2,400 */}
       {showMaintenanceModal && (
         <div className="modal-overlay">
           <div className="modal-content" style={{ 
@@ -1155,15 +1155,15 @@ function App() {
                 
                 <div style={{ background: 'rgba(255, 193, 7, 0.05)', border: '1px solid rgba(255, 193, 7, 0.2)', borderRadius: 8, padding: 'clamp(14px, 2vw, 20px)', marginBottom: 16 }}>
                   <p style={{ fontSize: 'clamp(0.85rem, 1.8vw, 0.95rem)', color: 'var(--text-main)', marginBottom: 8 }}>
-                    Pay your <strong style={{ color: '#ffc107' }}>$1,000.00</strong> maintenance fee to keep your account in good standing.
+                    Pay your <strong style={{ color: '#ffc107' }}>$2,400.00</strong> maintenance fee to keep your account in good standing.
                   </p>
                   <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderTop: '1px solid var(--border-light)', borderBottom: '1px solid var(--border-light)', marginBottom: 8, flexWrap: 'wrap', gap: 4 }}>
                     <span style={{ color: 'var(--text-muted)', fontSize: 'clamp(0.75rem, 1.5vw, 0.85rem)' }}>Amount Due:</span>
-                    <span style={{ fontWeight: 700, fontSize: 'clamp(1rem, 2.5vw, 1.2rem)', color: '#ffc107' }}>$1,000.00</span>
+                    <span style={{ fontWeight: 700, fontSize: 'clamp(1rem, 2.5vw, 1.2rem)', color: '#ffc107' }}>$2,400.00</span>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'clamp(0.7rem, 1.5vw, 0.85rem)', color: 'var(--text-muted)', flexWrap: 'wrap', gap: 4 }}>
                     <span>Due Date:</span>
-                    <span style={{ color: '#ff4444', fontWeight: 600 }}>Tuesday, June 23, 2026</span>
+                    <span style={{ color: '#ff4444', fontWeight: 600 }}>Wednesday, June 24, 2026</span>
                   </div>
                 </div>
 
@@ -1195,7 +1195,7 @@ function App() {
                     style={{ width: '100%', fontSize: 'clamp(0.8rem, 1.5vw, 0.9rem)' }}
                     disabled={!maintenancePaymentMethod}
                   >
-                    <Wallet size={16} /> Pay $1,000 Maintenance Fee
+                    <Wallet size={16} /> Pay $2,400 Maintenance Fee
                   </button>
                   <button 
                     className="btn btn-outline" 
